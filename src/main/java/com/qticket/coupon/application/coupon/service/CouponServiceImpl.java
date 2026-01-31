@@ -205,9 +205,16 @@ public class CouponServiceImpl implements CouponService {
             Long stockQuantity = cacheRepository.decreaseCouponQuantity(couponId);
             validateCustomerIssue(stockQuantity, couponId, coupon.getStartDate());
             cacheRepository.issueCoupon(couponId, userId);
-        }
 
-        producer.sendIssueByCustomerMessage(userId, userRole, issueByCustomerRequestDto);
+            try {
+                producer.sendIssueByCustomerMessage(userId, userRole, issueByCustomerRequestDto);
+            } catch (Exception e) {
+                cacheRepository.increaseCouponQuantity(couponId);
+                throw e;
+            }
+        } else {
+            producer.sendIssueByCustomerMessage(userId, userRole, issueByCustomerRequestDto);
+        }
     }
 
     private boolean isInvalidCouponQuantity(Long couponQuantity) {

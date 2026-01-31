@@ -8,4 +8,5 @@ import java.util.UUID;
 
 public interface CouponJpaRepository extends JpaRepository<Coupon, UUID> {
 
+
 }

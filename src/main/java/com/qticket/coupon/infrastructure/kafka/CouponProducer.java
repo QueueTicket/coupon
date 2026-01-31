@@ -6,6 +6,8 @@ import com.qticket.coupon.application.message.Producer;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.support.MessageBuilder;
+import org.springframework.retry.annotation.Backoff;
+import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -28,6 +30,11 @@ public class CouponProducer implements Producer {
     }
 
     @Override
+    @Retryable(
+            retryFor = { Exception.class },
+            maxAttempts = 3,
+            backoff = @Backoff(delay = 1000)
+    )
     public void sendIssueByCustomerMessage(Long userId, String userRole, IssueByCustomerRequestDto issueByCustomerRequestDto) {
         kafkaTemplate.send(
                 MessageBuilder.withPayload(issueByCustomerRequestDto)
