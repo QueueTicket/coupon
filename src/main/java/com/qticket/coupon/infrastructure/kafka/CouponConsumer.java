@@ -35,9 +35,8 @@ public class CouponConsumer implements Consumer {
         } catch (AlreadyIssuedUserException e) {
             if (cacheRepository.getCouponQuantityById(issueByCustomerRequestDto.getCouponId()) != null) {
                 cacheRepository.increaseCouponQuantity(issueByCustomerRequestDto.getCouponId());
+            }
         }
-
-
     }
 
     @Override
