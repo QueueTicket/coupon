@@ -210,6 +210,7 @@ public class CouponServiceImpl implements CouponService {
                 producer.sendIssueByCustomerMessage(userId, userRole, issueByCustomerRequestDto);
             } catch (Exception e) {
                 cacheRepository.increaseCouponQuantity(couponId);
+                cacheRepository.cancelIssue(userId);
                 throw e;
             }
         } else {

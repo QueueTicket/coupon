@@ -16,5 +16,7 @@ public interface CacheRepository {
 
     void issueCoupon(UUID couponId, Long userId);
 
+    void cancelIssue(Long userId);
+
     void increaseCouponQuantity(UUID couponId);
 }

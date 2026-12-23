@@ -33,14 +33,15 @@ public class CouponProducer implements Producer {
     @Retryable(
             retryFor = { Exception.class },
             maxAttempts = 3,
-            backoff = @Backoff(delay = 1000)
+            backoff = @Backoff(delay = 1000, multiplier = 2)
     )
     public void sendIssueByCustomerMessage(Long userId, String userRole, IssueByCustomerRequestDto issueByCustomerRequestDto) {
+        // 결과를 기다려야 발송 실패가 예외로 올라와 재시도와 수량 복구가 실행된다
         kafkaTemplate.send(
                 MessageBuilder.withPayload(issueByCustomerRequestDto)
                         .setHeader(KafkaHeaders.TOPIC, "customer-coupon-topic")
                         .setHeader("X-USER-ID", userId)
                         .setHeader("X-USER-ROLE", userRole)
-                        .build());
+                        .build()).join();
     }
 }

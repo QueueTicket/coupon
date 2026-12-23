@@ -61,6 +61,11 @@ public class RedisRepository implements CacheRepository {
     }
 
     @Override
+    public void cancelIssue(Long userId) {
+        redisTemplate.delete(CUSTOMER_PREFIX + userId);
+    }
+
+    @Override
     public void increaseCouponQuantity(UUID couponId) {
         integerRedisTemplate.opsForValue()
                 .increment(COUPON_PREFIX + couponId);
